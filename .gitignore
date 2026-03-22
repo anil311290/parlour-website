@@ -1,0 +1,9 @@
+/vendor/
+/config/autoload/local.php
+/data/cache/*
+!data/cache/.gitignore
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

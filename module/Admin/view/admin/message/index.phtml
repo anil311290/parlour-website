@@ -1,0 +1,100 @@
+<?php
+$this->headTitle('Manage Messages');
+$this->pageTitle = 'Contact Messages';
+$this->activeMenu = 'messages';
+?>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h5 class="admin-card-title">
+            <i class="bi bi-envelope me-2" style="color: var(--primary-color);"></i>All Messages
+        </h5>
+        <div class="d-flex gap-2">
+            <span class="badge bg-primary"><?= count($this->messages ?? []) ?> Total</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>Subject</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (isset($this->messages) && count($this->messages) > 0): ?>
+                    <?php foreach ($this->messages as $message): ?>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar me-2" style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="text-white"><?= strtoupper(substr($message->getName(), 0, 1)) ?></span>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0"><?= $this->escapeHtml($message->getName()) ?></h6>
+                                        <small class="text-muted"><?= $this->escapeHtml($message->getEmail()) ?></small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><?= $this->escapeHtml($message->getSubject()) ?></td>
+                            <td>
+                                <?php if ($message->getSubject()): ?>
+                                    <span class="badge bg-light text-dark"><?= $this->escapeHtml($message->getSubject()) ?></span>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?php
+                                $status = $message->getStatus();
+                                if ($status === 'new') {
+                                    $statusClass = 'pending';
+                                } elseif ($status === 'read' || $status === 'replied') {
+                                    $statusClass = 'active';
+                                } else {
+                                    $statusClass = 'inactive';
+                                }
+                                ?>
+                                <span class="status-badge <?= $statusClass ?>">
+                                    <?= ucfirst($message->getStatus()) ?>
+                                </span>
+                            </td>
+                            <td class="text-muted"><?= $message->getCreatedAt() ? $message->getCreatedAt()->format('M d, Y H:i') : 'N/A' ?></td>
+                            <td>
+                                <a href="<?= $this->url('admin/messages', ['action' => 'view', 'id' => $message->getId()]) ?>"
+                                    class="btn btn-sm btn-outline-primary action-btn" title="View">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <?php if ($message->getStatus() === 'new'): ?>
+                                    <a href="<?= $this->url('admin/messages', ['action' => 'mark-read', 'id' => $message->getId()]) ?>"
+                                        class="btn btn-sm btn-outline-success action-btn ms-1" title="Mark as Read">
+                                        <i class="bi bi-check"></i>
+                                    </a>
+                                <?php endif; ?>
+                                <a href="<?= $this->url('admin/messages', ['action' => 'delete', 'id' => $message->getId()]) ?>"
+                                    class="btn btn-sm btn-outline-danger action-btn ms-1"
+                                    title="Delete"
+                                    onclick="return confirm('Are you sure you want to delete this message?');">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <i class="bi bi-envelope-open fs-1 text-muted mb-3 d-block"></i>
+                            <h5 class="text-muted">No messages yet</h5>
+                            <p class="text-muted">Messages from your contact form will appear here</p>
+                        </td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>

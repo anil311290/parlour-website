@@ -1,0 +1,236 @@
+<?php
+$this->headTitle('Dashboard');
+$this->pageTitle = 'Dashboard';
+$this->activeMenu = 'dashboard';
+?>
+
+<!-- Welcome Banner -->
+<div class="admin-card mb-4" style="background: var(--gradient-primary);">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h3 class="text-white mb-2">Welcome back, <?= $this->escapeHtml($this->user['full_name'] ?? $this->user['username'] ?? 'Admin') ?>! 👋</h3>
+            <p class="text-white-50 mb-0">Here's what's happening with your salon today.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <span class="badge bg-white text-dark px-3 py-2">
+                <i class="bi bi-calendar me-1"></i><?= date('F d, Y') ?>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon primary">
+                <i class="bi bi-scissors"></i>
+            </div>
+            <div class="stat-info">
+                <h3><?= $this->totalServices ?? 0 ?></h3>
+                <p>Total Services</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-info">
+                <h3><?= $this->totalCustomers ?? 0 ?></h3>
+                <p>Total Customers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon info">
+                <i class="bi bi-envelope"></i>
+            </div>
+            <div class="stat-info">
+                <h3><?= $this->unreadMessages ?? 0 ?></h3>
+                <p>New Messages</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <i class="bi bi-currency-rupee"></i>
+            </div>
+            <div class="stat-info">
+                <h3>₹<?= number_format($this->totalRevenue ?? 0, 0) ?></h3>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Messages -->
+    <div class="col-lg-6">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-envelope me-2" style="color: var(--primary-color);"></i>Recent Messages
+                </h5>
+                <a href="<?= $this->url('admin/messages') ?>" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (isset($this->recentMessages) && count($this->recentMessages) > 0): ?>
+                            <?php foreach ($this->recentMessages as $message): ?>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar me-2" style="width: 35px; height: 35px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                <span class="text-white small"><?= strtoupper(substr($message->getName(), 0, 1)) ?></span>
+                                            </div>
+                                            <span><?= $this->escapeHtml($message->getName()) ?></span>
+                                        </div>
+                                    </td>
+                                    <td><?= $this->escapeHtml(substr($message->getSubject(), 0, 30)) ?>...</td>
+                                    <td>
+                                        <span class="status-badge <?= $message->getStatus() === 'new' ? 'pending' : 'active' ?>">
+                                            <?= ucfirst($message->getStatus()) ?>
+                                        </span>
+                                    </td>
+                                    <td class="text-muted small"><?= $message->getCreatedAt() ? $message->getCreatedAt()->format('M d, Y') : 'N/A' ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No messages yet</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-lg-6">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-lightning me-2" style="color: var(--primary-color);"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="row g-3">
+                <div class="col-6">
+                    <a href="<?= $this->url('admin/services', ['action' => 'add']) ?>" class="d-block p-4 text-center rounded-3 text-decoration-none" style="background-color: var(--bg-primary); transition: all 0.3s;">
+                        <i class="bi bi-plus-circle fs-2 mb-2 d-block" style="color: var(--primary-color);"></i>
+                        <span class="text-muted">Add Service</span>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a href="<?= $this->url('admin/customers', ['action' => 'add']) ?>" class="d-block p-4 text-center rounded-3 text-decoration-none" style="background-color: var(--bg-primary); transition: all 0.3s;">
+                        <i class="bi bi-person-plus fs-2 mb-2 d-block" style="color: var(--primary-color);"></i>
+                        <span class="text-muted">Add Customer</span>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a href="<?= $this->url('admin/gallery', ['action' => 'add']) ?>" class="d-block p-4 text-center rounded-3 text-decoration-none" style="background-color: var(--bg-primary); transition: all 0.3s;">
+                        <i class="bi bi-image fs-2 mb-2 d-block" style="color: var(--primary-color);"></i>
+                        <span class="text-muted">Add Gallery</span>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a href="<?= $this->url('admin/settings') ?>" class="d-block p-4 text-center rounded-3 text-decoration-none" style="background-color: var(--bg-primary); transition: all 0.3s;">
+                        <i class="bi bi-gear fs-2 mb-2 d-block" style="color: var(--primary-color);"></i>
+                        <span class="text-muted">Settings</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-0">
+    <!-- Recent Testimonials -->
+    <div class="col-lg-6">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-chat-quote me-2" style="color: var(--primary-color);"></i>Recent Testimonials
+                </h5>
+                <a href="<?= $this->url('admin/testimonials') ?>" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <?php if (isset($this->recentTestimonials) && count($this->recentTestimonials) > 0): ?>
+                <?php foreach ($this->recentTestimonials as $testimonial): ?>
+                    <div class="p-3 mb-3 rounded-3" style="background-color: var(--bg-primary);">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar me-2" style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <span class="text-white"><?= strtoupper(substr($testimonial->getClientName(), 0, 1)) ?></span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0"><?= $this->escapeHtml($testimonial->getClientName()) ?></h6>
+                                    <div class="d-flex">
+                                        <?php for ($i = 0; $i < $testimonial->getRating(); $i++): ?>
+                                            <i class="bi bi-star-fill small" style="color: var(--accent-color);"></i>
+                                        <?php endfor; ?>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="status-badge <?= $testimonial->getStatus() === 'approved' ? 'active' : 'pending' ?>">
+                                <?= $testimonial->getStatus() === 'approved' ? 'Approved' : 'Pending' ?>
+                            </span>
+                        </div>
+                        <p class="text-muted mb-0 small">"<?= $this->escapeHtml(substr($testimonial->getContent(), 0, 100)) ?>..."</p>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p class="text-muted text-center py-4">No testimonials yet</p>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <!-- Popular Services -->
+    <div class="col-lg-6">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-star me-2" style="color: var(--primary-color);"></i>Popular Services
+                </h5>
+                <a href="<?= $this->url('admin/services') ?>" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <?php if (isset($this->popularServices) && count($this->popularServices) > 0): ?>
+                <?php foreach ($this->popularServices as $service): ?>
+                    <div class="d-flex justify-content-between align-items-center p-3 mb-2 rounded-3" style="background-color: var(--bg-primary);">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3" style="width: 45px; height: 45px; background: rgba(201, 168, 124, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-scissors" style="color: var(--primary-color);"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0"><?= $this->escapeHtml($service->getName()) ?></h6>
+                                <small class="text-muted">Popular</small>
+                            </div>
+                        </div>
+                        <span class="fw-bold" style="color: var(--primary-color);">₹<?= number_format($service->getPrice(), 2) ?></span>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p class="text-muted text-center py-4">No services yet</p>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
+<style>
+    .quick-action-card:hover {
+        background-color: var(--bg-tertiary) !important;
+        transform: translateY(-2px);
+    }
+</style>

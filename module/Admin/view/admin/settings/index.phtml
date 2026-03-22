@@ -1,0 +1,352 @@
+<?php
+/**
+ * Admin - Settings
+ * 
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var array $settings
+ */
+
+$this->headTitle('Settings');
+
+// Group settings by type
+$groupedSettings = [
+    'general' => [],
+    'contact' => [],
+    'social' => [],
+    'business' => [],
+    'seo' => [],
+];
+
+foreach ($settings as $setting) {
+    $group = $setting->getGroup() ?? 'general';
+    if (isset($groupedSettings[$group])) {
+        $groupedSettings[$group][] = $setting;
+    } else {
+        $groupedSettings['general'][] = $setting;
+    }
+}
+?>
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Settings</h1>
+        <p class="text-muted mb-0">Configure your website settings</p>
+    </div>
+</div>
+
+<?php if ($this->flashMessenger()->hasCurrentSuccessMessages()): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <?php foreach ($this->flashMessenger()->getCurrentSuccessMessages() as $message): ?>
+            <?= $this->escapeHtml($message) ?>
+        <?php endforeach; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<form action="<?= $this->url('admin/settings') ?>" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-lg-3">
+            <!-- Settings Navigation -->
+            <div class="admin-card mb-4">
+                <div class="card-body p-0">
+                    <div class="nav flex-column nav-pills settings-nav" id="settings-tab" role="tablist">
+                        <button class="nav-link active" id="general-tab" data-bs-toggle="pill" 
+                                data-bs-target="#general" type="button" role="tab">
+                            <i class="bi bi-gear me-2"></i>General
+                        </button>
+                        <button class="nav-link" id="contact-tab" data-bs-toggle="pill" 
+                                data-bs-target="#contact" type="button" role="tab">
+                            <i class="bi bi-telephone me-2"></i>Contact Info
+                        </button>
+                        <button class="nav-link" id="social-tab" data-bs-toggle="pill" 
+                                data-bs-target="#social" type="button" role="tab">
+                            <i class="bi bi-share me-2"></i>Social Media
+                        </button>
+                        <button class="nav-link" id="business-tab" data-bs-toggle="pill" 
+                                data-bs-target="#business" type="button" role="tab">
+                            <i class="bi bi-shop me-2"></i>Business Hours
+                        </button>
+                        <button class="nav-link" id="seo-tab" data-bs-toggle="pill" 
+                                data-bs-target="#seo" type="button" role="tab">
+                            <i class="bi bi-search me-2"></i>SEO Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="tab-content" id="settings-tabContent">
+                <!-- General Settings -->
+                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                    <div class="admin-card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-gear me-2"></i>General Settings
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="site_name" class="form-label">Site Name</label>
+                                <input type="text" class="form-control" id="site_name" name="settings[site_name]"
+                                       value="<?= $this->escapeHtml($this->setting('site_name') ?? 'Glamour Parlour') ?>">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="site_tagline" class="form-label">Tagline</label>
+                                <input type="text" class="form-control" id="site_tagline" name="settings[site_tagline]"
+                                       value="<?= $this->escapeHtml($this->setting('site_tagline') ?? 'Where Beauty Meets Excellence') ?>">
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="logo" class="form-label">Logo</label>
+                                        <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+                                        <small class="text-muted">Recommended: 200x60 pixels, PNG format</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="favicon" class="form-label">Favicon</label>
+                                        <input type="file" class="form-control" id="favicon" name="favicon" accept="image/*">
+                                        <small class="text-muted">Recommended: 32x32 pixels, ICO or PNG</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="currency" class="form-label">Currency Symbol</label>
+                                <select class="form-select" id="currency" name="settings[currency]" style="width: 200px;">
+                                    <option value="₹" <?= ($this->setting('currency') ?? '₹') === '₹' ? 'selected' : '' ?>>₹ (INR)</option>
+                                    <option value="$" <?= ($this->setting('currency') ?? '') === '$' ? 'selected' : '' ?>>$ (USD)</option>
+                                    <option value="€" <?= ($this->setting('currency') ?? '') === '€' ? 'selected' : '' ?>>€ (EUR)</option>
+                                    <option value="£" <?= ($this->setting('currency') ?? '') === '£' ? 'selected' : '' ?>>£ (GBP)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Settings -->
+                <div class="tab-pane fade" id="contact" role="tabpanel">
+                    <div class="admin-card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-telephone me-2"></i>Contact Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" name="settings[phone]"
+                                               value="<?= $this->escapeHtml($this->setting('phone') ?? '') ?>"
+                                               placeholder="+91 98765 43210">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="whatsapp" class="form-label">WhatsApp Number</label>
+                                        <input type="tel" class="form-control" id="whatsapp" name="settings[whatsapp]"
+                                               value="<?= $this->escapeHtml($this->setting('whatsapp') ?? '') ?>"
+                                               placeholder="+91 98765 43210">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="settings[email]"
+                                       value="<?= $this->escapeHtml($this->setting('email') ?? '') ?>"
+                                       placeholder="info@glamourparlour.com">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" name="settings[address]" rows="3"
+                                          placeholder="123 Fashion Street, City, State - Pincode"><?= $this->escapeHtml($this->setting('address') ?? '') ?></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="google_maps" class="form-label">Google Maps Embed URL</label>
+                                <input type="url" class="form-control" id="google_maps" name="settings[google_maps]"
+                                       value="<?= $this->escapeHtml($this->setting('google_maps') ?? '') ?>"
+                                       placeholder="https://www.google.com/maps/embed?pb=...">
+                                <small class="text-muted">Paste the embed URL from Google Maps</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Media Settings -->
+                <div class="tab-pane fade" id="social" role="tabpanel">
+                    <div class="admin-card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-share me-2"></i>Social Media Links
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="facebook" class="form-label">
+                                    <i class="bi bi-facebook me-2 text-primary"></i>Facebook
+                                </label>
+                                <input type="url" class="form-control" id="facebook" name="settings[facebook]"
+                                       value="<?= $this->escapeHtml($this->setting('facebook') ?? '') ?>"
+                                       placeholder="https://facebook.com/yourpage">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="instagram" class="form-label">
+                                    <i class="bi bi-instagram me-2 text-danger"></i>Instagram
+                                </label>
+                                <input type="url" class="form-control" id="instagram" name="settings[instagram]"
+                                       value="<?= $this->escapeHtml($this->setting('instagram') ?? '') ?>"
+                                       placeholder="https://instagram.com/yourprofile">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="twitter" class="form-label">
+                                    <i class="bi bi-twitter-x me-2"></i>Twitter / X
+                                </label>
+                                <input type="url" class="form-control" id="twitter" name="settings[twitter]"
+                                       value="<?= $this->escapeHtml($this->setting('twitter') ?? '') ?>"
+                                       placeholder="https://twitter.com/yourhandle">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="youtube" class="form-label">
+                                    <i class="bi bi-youtube me-2 text-danger"></i>YouTube
+                                </label>
+                                <input type="url" class="form-control" id="youtube" name="settings[youtube]"
+                                       value="<?= $this->escapeHtml($this->setting('youtube') ?? '') ?>"
+                                       placeholder="https://youtube.com/@yourchannel">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="pinterest" class="form-label">
+                                    <i class="bi bi-pinterest me-2 text-danger"></i>Pinterest
+                                </label>
+                                <input type="url" class="form-control" id="pinterest" name="settings[pinterest]"
+                                       value="<?= $this->escapeHtml($this->setting('pinterest') ?? '') ?>"
+                                       placeholder="https://pinterest.com/yourprofile">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Business Hours Settings -->
+                <div class="tab-pane fade" id="business" role="tabpanel">
+                    <div class="admin-card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-clock me-2"></i>Business Hours
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <?php
+                            $days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+                            foreach ($days as $day):
+                            ?>
+                            <div class="row mb-3 align-items-center">
+                                <div class="col-md-3">
+                                    <label class="form-label mb-0 fw-bold"><?= ucfirst($day) ?></label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="time" class="form-control" name="settings[hours_<?= $day ?>_open]"
+                                           value="<?= $this->escapeHtml($this->setting('hours_' . $day . '_open') ?? '09:00') ?>">
+                                </div>
+                                <div class="col-md-1 text-center">to</div>
+                                <div class="col-md-3">
+                                    <input type="time" class="form-control" name="settings[hours_<?= $day ?>_close]"
+                                           value="<?= $this->escapeHtml($this->setting('hours_' . $day . '_close') ?? '20:00') ?>">
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="closed_<?= $day ?>" 
+                                               name="settings[hours_<?= $day ?>_closed]" value="1"
+                                               <?= $this->setting('hours_' . $day . '_closed') ? 'checked' : '' ?>>
+                                        <label class="form-check-label" for="closed_<?= $day ?>">Closed</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEO Settings -->
+                <div class="tab-pane fade" id="seo" role="tabpanel">
+                    <div class="admin-card mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-search me-2"></i>SEO Settings
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="meta_title" class="form-label">Default Meta Title</label>
+                                <input type="text" class="form-control" id="meta_title" name="settings[meta_title]"
+                                       value="<?= $this->escapeHtml($this->setting('meta_title') ?? '') ?>"
+                                       placeholder="Glamour Parlour - Premium Beauty Salon">
+                                <small class="text-muted">Recommended: 50-60 characters</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="meta_description" class="form-label">Default Meta Description</label>
+                                <textarea class="form-control" id="meta_description" name="settings[meta_description]" rows="3"
+                                          placeholder="Experience luxury beauty services at Glamour Parlour. Expert hair styling, skincare, makeup, and spa treatments."><?= $this->escapeHtml($this->setting('meta_description') ?? '') ?></textarea>
+                                <small class="text-muted">Recommended: 150-160 characters</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="meta_keywords" class="form-label">Meta Keywords</label>
+                                <input type="text" class="form-control" id="meta_keywords" name="settings[meta_keywords]"
+                                       value="<?= $this->escapeHtml($this->setting('meta_keywords') ?? '') ?>"
+                                       placeholder="beauty salon, spa, hair styling, makeup, skincare">
+                                <small class="text-muted">Comma-separated keywords</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="google_analytics" class="form-label">Google Analytics ID</label>
+                                <input type="text" class="form-control" id="google_analytics" name="settings[google_analytics]"
+                                       value="<?= $this->escapeHtml($this->setting('google_analytics') ?? '') ?>"
+                                       placeholder="G-XXXXXXXXXX">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Save Button -->
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-check-lg me-2"></i>Save All Settings
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<style>
+.settings-nav .nav-link {
+    color: var(--text-primary);
+    border-radius: 0;
+    padding: 15px 20px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.settings-nav .nav-link:hover {
+    background: var(--bg-secondary);
+    border-left-color: var(--primary-color);
+}
+
+.settings-nav .nav-link.active {
+    background: var(--bg-secondary);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+</style>

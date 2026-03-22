@@ -1,0 +1,237 @@
+<?php
+$this->headTitle('Services');
+$this->activeNav = 'services';
+?>
+
+<!-- Page Header -->
+<section class="py-5" style="background: var(--gradient-dark); margin-top: -76px; padding-top: 150px !important;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Our Services</span>
+                <h1 class="display-4 fw-bold text-white mt-2 mb-4">Premium Beauty Services</h1>
+                <p class="lead text-white-50 mb-4">Discover our comprehensive range of beauty and wellness services designed to pamper you.</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="<?= $this->url('home') ?>" style="color: var(--primary-color);">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50">Services</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <?php if (isset($this->servicesGrouped) && count($this->servicesGrouped) > 0): ?>
+            <?php foreach ($this->servicesGrouped as $index => $group): ?>
+                <?php $category = $group['category'];
+                $services = $group['services']; ?>
+                <div class="mb-5 pb-4 <?= $index < count($this->servicesGrouped) - 1 ? 'border-bottom' : '' ?>" data-aos="fade-up">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-lg-8">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box me-3"
+                                    style="width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                                    <i class="bi bi-<?= $category->getIcon() ?? 'stars' ?> fs-4 text-white"></i>
+                                </div>
+                                <div>
+                                    <h2 class="mb-1"><?= $this->escapeHtml($category->getName()) ?></h2>
+                                    <?php if ($category->getDescription()): ?>
+                                        <p class="text-muted mb-0"><?= $this->escapeHtml($category->getDescription()) ?></p>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <a href="<?= $this->url('services/category', ['slug' => $category->getSlug()]) ?>" class="btn btn-outline-primary">
+                                View All <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <?php if (!empty($services)): ?>
+                            <?php foreach (array_slice($services, 0, 4) as $service): ?>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="card h-100 border-0 shadow-sm service-card">
+                                        <?php if ($service->getImage()): ?>
+                                            <img src="<?= $this->basePath('/uploads/services/' . $this->escapeHtml($service->getImage())) ?>" class="card-img-top" alt="<?= $this->escapeHtml($service->getName()) ?>" style="height: 180px; object-fit: cover;">
+                                        <?php else: ?>
+                                            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 180px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                                                <i class="bi bi-<?= $category->getIcon() ?? 'stars' ?> text-white" style="font-size: 3rem;"></i>
+                                            </div>
+                                        <?php endif; ?>
+                                        <div class="card-body p-4">
+                                            <h5 class="card-title mb-2"><?= $this->escapeHtml($service->getName()) ?></h5>
+                                            <?php if ($service->getShortDescription()): ?>
+                                                <p class="text-muted small mb-3"><?= $this->escapeHtml($service->getShortDescription()) ?></p>
+                                            <?php endif; ?>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="fs-5 fw-bold" style="color: var(--primary-color);">₹<?= number_format($service->getPrice(), 2) ?></span>
+                                                <a href="<?= $this->url('services/detail', ['slug' => $service->getSlug()]) ?>" class="btn btn-sm btn-outline-primary">Details</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <!-- Default services layout -->
+            <?php
+            $serviceCategories = [
+                [
+                    'name' => 'Hair Services',
+                    'icon' => 'scissors',
+                    'desc' => 'Expert cuts, colors, and styling for all hair types',
+                    'services' => [
+                        ['name' => 'Precision Haircut', 'desc' => 'Custom cut tailored to your face shape', 'price' => 45, 'image' => 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300'],
+                        ['name' => 'Hair Coloring', 'desc' => 'Full color or touch-up services', 'price' => 85, 'image' => 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=300'],
+                        ['name' => 'Balayage/Highlights', 'desc' => 'Natural-looking dimension and depth', 'price' => 120, 'image' => 'https://images.unsplash.com/photo-1560869713-bf6e7c8d75b0?w=300'],
+                        ['name' => 'Keratin Treatment', 'desc' => 'Smooth, frizz-free results', 'price' => 200, 'image' => 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=300'],
+                    ],
+                ],
+                [
+                    'name' => 'Skin Care',
+                    'icon' => 'droplet',
+                    'desc' => 'Revitalize your skin with our professional treatments',
+                    'services' => [
+                        ['name' => 'Classic Facial', 'desc' => 'Deep cleansing and hydration', 'price' => 65, 'image' => 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300'],
+                        ['name' => 'Anti-Aging Facial', 'desc' => 'Reduce fine lines and wrinkles', 'price' => 120, 'image' => 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=300'],
+                        ['name' => 'Chemical Peel', 'desc' => 'Reveal fresh, radiant skin', 'price' => 100, 'image' => 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=300'],
+                        ['name' => 'Microdermabrasion', 'desc' => 'Gentle exfoliation treatment', 'price' => 95, 'image' => 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=300'],
+                    ],
+                ],
+                [
+                    'name' => 'Makeup',
+                    'icon' => 'brush',
+                    'desc' => 'Professional makeup for any occasion',
+                    'services' => [
+                        ['name' => 'Day Makeup', 'desc' => 'Natural, everyday look', 'price' => 50, 'image' => 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300'],
+                        ['name' => 'Evening Glam', 'desc' => 'Stunning party-ready look', 'price' => 75, 'image' => 'https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=300'],
+                        ['name' => 'Bridal Makeup', 'desc' => 'Picture-perfect wedding day look', 'price' => 200, 'image' => 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300'],
+                        ['name' => 'Special FX', 'desc' => 'Creative and artistic looks', 'price' => 150, 'image' => 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=300'],
+                    ],
+                ],
+                [
+                    'name' => 'Spa & Wellness',
+                    'icon' => 'flower1',
+                    'desc' => 'Relax and rejuvenate with our spa services',
+                    'services' => [
+                        ['name' => 'Swedish Massage', 'desc' => 'Classic relaxation massage', 'price' => 85, 'image' => 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=300'],
+                        ['name' => 'Deep Tissue', 'desc' => 'Target deep muscle tension', 'price' => 95, 'image' => 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=300'],
+                        ['name' => 'Hot Stone', 'desc' => 'Therapeutic heated stone therapy', 'price' => 110, 'image' => 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=300'],
+                        ['name' => 'Body Wrap', 'desc' => 'Detoxifying full body treatment', 'price' => 85, 'image' => 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=300'],
+                    ],
+                ],
+            ];
+
+            foreach ($serviceCategories as $index => $category):
+            ?>
+                <div class="mb-5 pb-4 <?= $index < count($serviceCategories) - 1 ? 'border-bottom' : '' ?>" data-aos="fade-up">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-lg-8">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box me-3"
+                                    style="width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                                    <i class="bi bi-<?= $category['icon'] ?> fs-4 text-white"></i>
+                                </div>
+                                <div>
+                                    <h2 class="mb-1"><?= $category['name'] ?></h2>
+                                    <p class="text-muted mb-0"><?= $category['desc'] ?></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <a href="<?= $this->url('services') ?>" class="btn btn-outline-primary">
+                                View All <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <?php foreach ($category['services'] as $service): ?>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card h-100 border-0 shadow-sm service-card">
+                                    <img src="<?= $service['image'] ?>" class="card-img-top" alt="<?= $service['name'] ?>" style="height: 180px; object-fit: cover;">
+                                    <div class="card-body p-4">
+                                        <h5 class="card-title mb-2"><?= $service['name'] ?></h5>
+                                        <p class="text-muted small mb-3"><?= $service['desc'] ?></p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fs-5 fw-bold" style="color: var(--primary-color);">₹<?= number_format($service['price'], 2) ?></span>
+                                            <a href="<?= $this->url('contact') ?>" class="btn btn-sm btn-outline-primary">Book</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- Special Offers -->
+<section class="py-5" style="background: var(--gradient-dark);">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Special Offer</span>
+                <h2 class="display-5 fw-bold text-white mt-2 mb-4">First Visit Discount</h2>
+                <p class="lead text-white-50 mb-4">
+                    New to Glamour Parlour? Enjoy 20% off your first visit on any service.
+                    Experience our premium treatments at a special price!
+                </p>
+                <a href="<?= $this->url('contact') ?>" class="btn btn-primary btn-lg">
+                    <i class="bi bi-gift me-2"></i>Claim Your Discount
+                </a>
+            </div>
+            <div class="col-lg-6 text-center" data-aos="fade-left">
+                <div class="offer-badge d-inline-block" style="width: 250px; height: 250px; background: var(--gradient-primary); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="display-3 fw-bold text-white">20%</span>
+                    <span class="text-white fs-5">OFF</span>
+                    <span class="text-white-50 small">First Visit</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background-color: var(--bg-primary);">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-4">Ready to Transform?</h2>
+                <p class="lead text-muted mb-4">
+                    Book your appointment today and let our experts pamper you with our premium services.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="<?= $this->url('contact') ?>" class="btn btn-primary btn-lg">
+                        <i class="bi bi-calendar-check me-2"></i>Book Appointment
+                    </a>
+                    <a href="<?= $this->url('pricing') ?>" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-list-ul me-2"></i>View Pricing
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .service-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px var(--shadow-color) !important;
+    }
+</style>

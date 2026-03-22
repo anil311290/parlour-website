@@ -1,0 +1,232 @@
+<?php
+/**
+ * Admin - Edit Customer
+ * 
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Application\Model\Customer $customer
+ */
+
+$this->headTitle('Edit Customer - ' . $customer->getFirstName() . ' ' . $customer->getLastName());
+?>
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin') ?>">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin/customers') ?>">Customers</a></li>
+                <li class="breadcrumb-item active">Edit Customer</li>
+            </ol>
+        </nav>
+        <h1 class="h3 mb-0">Edit Customer</h1>
+    </div>
+    <a href="<?= $this->url('admin/customers') ?>" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Customers
+    </a>
+</div>
+
+<?php if ($this->flashMessenger()->hasCurrentSuccessMessages()): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <?php foreach ($this->flashMessenger()->getCurrentSuccessMessages() as $message): ?>
+            <?= $this->escapeHtml($message) ?>
+        <?php endforeach; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form action="<?= $this->url('admin/customers', ['action' => 'edit', 'id' => $customer->getId()]) ?>" method="post">
+            <!-- Personal Information -->
+            <div class="admin-card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-person me-2"></i>Personal Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" 
+                                       value="<?= $this->escapeHtml($customer->getFirstName()) ?>" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" 
+                                       value="<?= $this->escapeHtml($customer->getLastName()) ?>" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                       value="<?= $this->escapeHtml($customer->getEmail()) ?>" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" 
+                                       value="<?= $this->escapeHtml($customer->getPhone()) ?>">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="date_of_birth" name="date_of_birth"
+                                       value="<?= $customer->getDateOfBirth() ?>">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="female" <?= $customer->getGender() === 'female' ? 'selected' : '' ?>>Female</option>
+                                    <option value="male" <?= $customer->getGender() === 'male' ? 'selected' : '' ?>>Male</option>
+                                    <option value="other" <?= $customer->getGender() === 'other' ? 'selected' : '' ?>>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Address Information -->
+            <div class="admin-card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-geo-alt me-2"></i>Address Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Street Address</label>
+                        <textarea class="form-control" id="address" name="address" rows="2"><?= $this->escapeHtml($customer->getAddress()) ?></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" name="city"
+                                       value="<?= $this->escapeHtml($customer->getCity()) ?>">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" class="form-control" id="state" name="state"
+                                       value="<?= $this->escapeHtml($customer->getState()) ?>">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="pincode" class="form-label">Pincode</label>
+                                <input type="text" class="form-control" id="pincode" name="pincode"
+                                       value="<?= $this->escapeHtml($customer->getPincode()) ?>">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Information -->
+            <div class="admin-card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-card-text me-2"></i>Additional Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3"><?= $this->escapeHtml($customer->getNotes()) ?></textarea>
+                    </div>
+                    
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="is_active" name="is_active" 
+                               value="1" <?= $customer->getIsActive() ? 'checked' : '' ?>
+                               style="width: 3em; height: 1.5em;">
+                        <label class="form-check-label ms-2" for="is_active">Active Customer</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+                <a href="<?= $this->url('admin/customers') ?>" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-2"></i>Update Customer
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Customer Stats -->
+        <div class="admin-card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-bar-chart me-2 text-primary"></i>Customer Stats
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Customer ID</span>
+                        <strong>#<?= $customer->getId() ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Appointments</span>
+                        <strong><?= $customer->getAppointmentCount() ?? 0 ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Total Spent</span>
+                        <strong class="text-success">₹<?= number_format($customer->getTotalSpent() ?? 0, 2) ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Joined</span>
+                        <strong><?= $customer->getCreatedAt() ? $customer->getCreatedAt()->format('M d, Y') : 'N/A' ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Last Visit</span>
+                        <strong><?= $customer->getUpdatedAt() ? $customer->getUpdatedAt()->format('M d, Y') : 'Never' ?></strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Danger Zone -->
+        <div class="admin-card border-danger">
+            <div class="card-header bg-danger bg-opacity-10">
+                <h5 class="card-title mb-0 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Danger Zone
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Permanently delete this customer and all their records. This cannot be undone.
+                </p>
+                <form action="<?= $this->url('admin/customers', ['action' => 'delete', 'id' => $customer->getId()]) ?>" 
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to delete this customer? This action cannot be undone.');">
+                    <button type="submit" class="btn btn-danger w-100">
+                        <i class="bi bi-trash me-2"></i>Delete Customer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

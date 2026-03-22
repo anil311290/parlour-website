@@ -1,0 +1,229 @@
+<?php
+$this->headTitle('Gallery');
+$this->activeNav = 'gallery';
+?>
+
+<!-- Page Header -->
+<section class="py-5" style="background: var(--gradient-dark); margin-top: -76px; padding-top: 150px !important;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Gallery</span>
+                <h1 class="display-4 fw-bold text-white mt-2 mb-4">Our Work</h1>
+                <p class="lead text-white-50 mb-4">Explore our portfolio of stunning transformations and beautiful results.</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="<?= $this->url('home') ?>" style="color: var(--primary-color);">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50">Gallery</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Filter -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <!-- Filter Buttons -->
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="btn-group flex-wrap" role="group">
+                <button type="button" class="btn btn-outline-primary active filter-btn" data-filter="all">
+                    All Work
+                </button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="hair">
+                    Hair
+                </button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="makeup">
+                    Makeup
+                </button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="nails">
+                    Nails
+                </button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="bridal">
+                    Bridal
+                </button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="spa">
+                    Spa
+                </button>
+            </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="row g-4" id="galleryGrid">
+            <?php
+            // Sample gallery items
+            $galleryItems = [
+                ['image' => 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400', 'title' => 'Hair Color Transformation', 'category' => 'hair'],
+                ['image' => 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400', 'title' => 'Bridal Makeup', 'category' => 'bridal'],
+                ['image' => 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400', 'title' => 'Nail Art Design', 'category' => 'nails'],
+                ['image' => 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400', 'title' => 'Spa Treatment', 'category' => 'spa'],
+                ['image' => 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400', 'title' => 'Professional Makeup', 'category' => 'makeup'],
+                ['image' => 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400', 'title' => 'Hair Styling', 'category' => 'hair'],
+                ['image' => 'https://images.unsplash.com/photo-1560869713-bf6e7c8d75b0?w=400', 'title' => 'Balayage Highlights', 'category' => 'hair'],
+                ['image' => 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=400', 'title' => 'Gel Nails', 'category' => 'nails'],
+                ['image' => 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400', 'title' => 'Relaxing Massage', 'category' => 'spa'],
+                ['image' => 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400', 'title' => 'Haircut & Style', 'category' => 'hair'],
+                ['image' => 'https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=400', 'title' => 'Evening Makeup', 'category' => 'makeup'],
+                ['image' => 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400', 'title' => 'Bridal Hair', 'category' => 'bridal'],
+            ];
+
+            // Use database items if available
+            if (isset($this->galleryItems) && !empty($this->galleryItems)) {
+                $galleryItems = [];
+                foreach ($this->galleryItems as $item) {
+                    $galleryItems[] = [
+                        'image' => $this->basePath('/uploads/gallery/' . $item->getImage()),
+                        'title' => $item->getTitle(),
+                        'category' => $item->getCategory() ?? 'other',
+                    ];
+                }
+            }
+
+            foreach ($galleryItems as $index => $item):
+            ?>
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="<?= $item['category'] ?>" data-aos="fade-up" data-aos-delay="<?= ($index % 6) * 50 ?>">
+                    <div class="gallery-card position-relative overflow-hidden rounded-4 shadow">
+                        <img src="<?= $item['image'] ?>" alt="<?= $this->escapeHtml($item['title']) ?>"
+                            class="img-fluid w-100" style="height: 300px; object-fit: cover;">
+                        <div class="gallery-overlay position-absolute w-100 h-100 top-0 start-0 d-flex flex-column align-items-center justify-content-center opacity-0"
+                            style="background: linear-gradient(to top, rgba(26, 26, 46, 0.95), rgba(26, 26, 46, 0.5)); transition: opacity 0.3s;">
+                            <h5 class="text-white mb-2"><?= $this->escapeHtml($item['title']) ?></h5>
+                            <span class="badge mb-3" style="background: var(--gradient-primary);"><?= ucfirst($item['category']) ?></span>
+                            <a href="<?= $item['image'] ?>" class="btn btn-outline-light btn-sm" data-lightbox="gallery">
+                                <i class="bi bi-zoom-in me-1"></i>View
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-5" data-aos="fade-up">
+            <button class="btn btn-primary btn-lg" id="loadMoreBtn">
+                <i class="bi bi-plus-circle me-2"></i>Load More
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Instagram Feed Section -->
+<section class="py-5" style="background-color: var(--bg-primary);">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Follow Us</span>
+            <h2 class="display-5 fw-bold mt-2 section-title">@glamourparlour</h2>
+            <p class="lead text-muted">Follow us on Instagram for daily inspiration and behind-the-scenes content.</p>
+        </div>
+
+        <div class="row g-3" data-aos="fade-up">
+            <?php for ($i = 0; $i < 6; $i++): ?>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <a href="https://instagram.com" target="_blank" class="instagram-item d-block position-relative overflow-hidden rounded-3">
+                        <img src="https://picsum.photos/300/300?random=<?= $i ?>" alt="Instagram" class="img-fluid w-100">
+                        <div class="instagram-overlay position-absolute w-100 h-100 top-0 start-0 d-flex align-items-center justify-content-center opacity-0"
+                            style="background: rgba(26, 26, 46, 0.7); transition: opacity 0.3s;">
+                            <i class="bi bi-instagram text-white fs-2"></i>
+                        </div>
+                    </a>
+                </div>
+            <?php endfor; ?>
+        </div>
+
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="https://instagram.com" target="_blank" class="btn btn-outline-primary">
+                <i class="bi bi-instagram me-2"></i>Follow @glamourparlour
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: var(--gradient-dark);">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <h2 class="display-5 fw-bold text-white mb-4">Love What You See?</h2>
+                <p class="lead text-white-50 mb-4">
+                    Let us create a stunning look for you. Book your appointment today and experience the transformation.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="<?= $this->url('contact') ?>" class="btn btn-primary btn-lg">
+                        <i class="bi bi-calendar-check me-2"></i>Book Appointment
+                    </a>
+                    <a href="<?= $this->url('services') ?>" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-grid me-2"></i>View Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .gallery-card:hover .gallery-overlay {
+        opacity: 1 !important;
+    }
+
+    .instagram-item:hover .instagram-overlay {
+        opacity: 1 !important;
+    }
+
+    .filter-btn {
+        border-radius: 30px !important;
+        padding: 8px 20px;
+        margin: 5px;
+    }
+
+    .filter-btn.active {
+        background: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+
+    .gallery-item {
+        transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .gallery-item.hidden {
+        display: none !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Gallery Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Load More Button (demo functionality)
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        loadMoreBtn.addEventListener('click', function() {
+            this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Loading...';
+
+            setTimeout(() => {
+                this.innerHTML = '<i class="bi bi-check-circle me-2"></i>All Images Loaded';
+                this.disabled = true;
+            }, 1500);
+        });
+    });
+</script>

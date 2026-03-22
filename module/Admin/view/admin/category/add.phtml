@@ -1,0 +1,195 @@
+<?php
+/**
+ * Admin - Add Category
+ * 
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Laminas\Form\Form $form
+ */
+
+$this->headTitle('Add Category');
+?>
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin') ?>">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin/categories') ?>">Categories</a></li>
+                <li class="breadcrumb-item active">Add Category</li>
+            </ol>
+        </nav>
+        <h1 class="h3 mb-0">Add New Category</h1>
+    </div>
+    <a href="<?= $this->url('admin/categories') ?>" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Categories
+    </a>
+</div>
+
+<?php if ($this->flashMessenger()->hasCurrentErrorMessages()): ?>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <?php foreach ($this->flashMessenger()->getCurrentErrorMessages() as $message): ?>
+            <?= $this->escapeHtml($message) ?>
+        <?php endforeach; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Category Details</h5>
+            </div>
+            <div class="card-body">
+                <form action="<?= $this->url('admin/categories', ['action' => 'add']) ?>" 
+                      method="post" 
+                      enctype="multipart/form-data">
+                    
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Category Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" required
+                               placeholder="e.g., Hair Services, Skincare, Nail Art">
+                        <small class="text-muted">Choose a descriptive name for this category</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="slug" class="form-label">URL Slug</label>
+                        <div class="input-group">
+                            <span class="input-group-text">/services/</span>
+                            <input type="text" class="form-control" id="slug" name="slug"
+                                   placeholder="auto-generated-from-name">
+                        </div>
+                        <small class="text-muted">Leave empty to auto-generate from name</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"
+                                  placeholder="Describe what services are included in this category..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Category Image</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Recommended size: 400x300 pixels. Max 2MB.</small>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="sort_order" class="form-label">Sort Order</label>
+                                <input type="number" class="form-control" id="sort_order" name="sort_order" 
+                                       value="0" min="0">
+                                <small class="text-muted">Lower numbers appear first</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" id="is_active" name="is_active" 
+                                           value="1" checked style="width: 3em; height: 1.5em;">
+                                    <label class="form-check-label ms-2" for="is_active">Active Category</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="<?= $this->url('admin/categories') ?>" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                        <div>
+                            <button type="submit" name="save_and_new" class="btn btn-outline-primary me-2">
+                                <i class="bi bi-plus me-2"></i>Save & Add Another
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-2"></i>Save Category
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Tips Card -->
+        <div class="admin-card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-lightbulb me-2 text-warning"></i>Tips
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                        <strong class="d-block text-primary">Name Clearly</strong>
+                        <small class="text-muted">Use clear, descriptive names that customers can easily understand.</small>
+                    </li>
+                    <li class="mb-3">
+                        <strong class="d-block text-primary">Add Images</strong>
+                        <small class="text-muted">Categories with images are more attractive and get more clicks.</small>
+                    </li>
+                    <li class="mb-3">
+                        <strong class="d-block text-primary">Organize Logically</strong>
+                        <small class="text-muted">Use sort order to arrange categories in a logical flow.</small>
+                    </li>
+                    <li>
+                        <strong class="d-block text-primary">Keep it Simple</strong>
+                        <small class="text-muted">Don't create too many categories. 5-8 main categories work best.</small>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Popular Category Names -->
+        <div class="admin-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-stars me-2 text-info"></i>Popular Categories
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;" 
+                          onclick="document.getElementById('name').value = 'Hair Services'">Hair Services</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Skincare'">Skincare</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Nail Art'">Nail Art</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Makeup'">Makeup</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Spa & Massage'">Spa & Massage</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Hair Removal'">Hair Removal</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Bridal Packages'">Bridal Packages</span>
+                    <span class="badge bg-light text-dark border" style="cursor: pointer;"
+                          onclick="document.getElementById('name').value = 'Men\'s Grooming'">Men's Grooming</span>
+                </div>
+                <small class="text-muted d-block mt-2">Click to use</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-generate slug from name
+document.getElementById('name').addEventListener('input', function() {
+    const slugInput = document.getElementById('slug');
+    if (!slugInput.dataset.manual) {
+        slugInput.value = this.value
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+    }
+});
+
+document.getElementById('slug').addEventListener('input', function() {
+    this.dataset.manual = this.value.length > 0;
+});
+</script>

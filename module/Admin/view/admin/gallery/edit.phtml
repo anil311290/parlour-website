@@ -1,0 +1,168 @@
+<?php
+
+/**
+ * Admin - Edit Gallery Item
+ * 
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Application\Model\Gallery $item
+ */
+
+$this->headTitle('Edit Gallery Image');
+?>
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin') ?>">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin/gallery') ?>">Gallery</a></li>
+                <li class="breadcrumb-item active">Edit Image</li>
+            </ol>
+        </nav>
+        <h1 class="h3 mb-0">Edit Gallery Image</h1>
+    </div>
+    <a href="<?= $this->url('admin/gallery') ?>" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Gallery
+    </a>
+</div>
+
+<?php if ($this->flashMessenger()->hasCurrentSuccessMessages()): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <?php foreach ($this->flashMessenger()->getCurrentSuccessMessages() as $message): ?>
+            <?= $this->escapeHtml($message) ?>
+        <?php endforeach; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form action="<?= $this->url('admin/gallery', ['action' => 'edit', 'id' => $item->getId()]) ?>"
+            method="post" enctype="multipart/form-data">
+            <div class="admin-card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Image Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label class="form-label">Current Image</label>
+                        <div class="current-image mb-3">
+                            <img src="<?= $this->basePath('/uploads/gallery/' . $item->getImage()) ?>"
+                                alt="<?= $this->escapeHtml($item->getTitle()) ?>"
+                                class="img-fluid rounded" style="max-height: 300px;">
+                        </div>
+
+                        <label for="image" class="form-label">Replace Image</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Leave empty to keep current image</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title" required
+                            value="<?= $this->escapeHtml($item->getTitle()) ?>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"><?= $this->escapeHtml($item->getDescription()) ?></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="hair" <?= $item->getCategory() === 'hair' ? 'selected' : '' ?>>Hair</option>
+                                    <option value="makeup" <?= $item->getCategory() === 'makeup' ? 'selected' : '' ?>>Makeup</option>
+                                    <option value="nails" <?= $item->getCategory() === 'nails' ? 'selected' : '' ?>>Nails</option>
+                                    <option value="skincare" <?= $item->getCategory() === 'skincare' ? 'selected' : '' ?>>Skincare</option>
+                                    <option value="bridal" <?= $item->getCategory() === 'bridal' ? 'selected' : '' ?>>Bridal</option>
+                                    <option value="spa" <?= $item->getCategory() === 'spa' ? 'selected' : '' ?>>Spa & Wellness</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="sort_order" class="form-label">Sort Order</label>
+                                <input type="number" class="form-control" id="sort_order" name="sort_order"
+                                    value="<?= $item->getSortOrder() ?>" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="is_active" name="is_active"
+                            value="1" <?= $item->isActive() ? 'checked' : '' ?>
+                            style="width: 3em; height: 1.5em;">
+                        <label class="form-check-label ms-2" for="is_active">Published</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="<?= $this->url('admin/gallery') ?>" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-2"></i>Update Image
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Image Info -->
+        <div class="admin-card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-info-circle me-2 text-info"></i>Image Info
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">ID</span>
+                        <strong>#<?= $item->getId() ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Filename</span>
+                        <strong class="text-truncate ms-2" style="max-width: 150px;"><?= $item->getImage() ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Status</span>
+                        <?php if ($item->isActive()): ?>
+                            <span class="status-badge status-active">Published</span>
+                        <?php else: ?>
+                            <span class="status-badge status-inactive">Hidden</span>
+                        <?php endif; ?>
+                    </li>
+                    <li class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Added</span>
+                        <strong><?= $item->getCreatedAt() ? $item->getCreatedAt()->format('M d, Y') : 'N/A' ?></strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="admin-card border-danger">
+            <div class="card-header bg-danger bg-opacity-10">
+                <h5 class="card-title mb-0 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Danger Zone
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Permanently delete this image from the gallery.
+                </p>
+                <form action="<?= $this->url('admin/gallery', ['action' => 'delete', 'id' => $item->getId()]) ?>"
+                    method="post"
+                    onsubmit="return confirm('Delete this image? This cannot be undone.');">
+                    <button type="submit" class="btn btn-danger w-100">
+                        <i class="bi bi-trash me-2"></i>Delete Image
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

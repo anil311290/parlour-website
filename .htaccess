@@ -1,0 +1,20 @@
+RewriteEngine On
+DirectoryIndex public/index.php
+
+# Deny access to sensitive directories/files
+RewriteRule ^\.htaccess$ - [F]
+RewriteRule ^(config|data|module|vendor)(/|$) - [F]
+
+# Redirect /public/ URLs to clean URLs (remove /public from path)
+RewriteCond %{THE_REQUEST} \s(.*)/public/([^\s]*) [NC]
+RewriteRule ^ %1/%2 [R=301,L]
+
+# If the request maps to an existing file inside public/, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ public/$1 [L]
+
+# Route everything else through public/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ public/index.php [L]

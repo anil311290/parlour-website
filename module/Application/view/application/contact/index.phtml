@@ -1,0 +1,297 @@
+<?php
+$this->headTitle('Contact Us');
+$this->activeNav = 'contact';
+
+$settings = $this->settings ?? [];
+$address = $settings['site_address'] ?? $settings['address'] ?? '';
+$phone = $settings['site_phone'] ?? $settings['phone'] ?? '';
+$email = $settings['site_email'] ?? $settings['email'] ?? '';
+$whatsapp = $settings['whatsapp'] ?? '';
+$googleMap = $settings['google_maps'] ?? '';
+$workingHoursRaw = $settings['working_hours'] ?? [];
+$workingHours = is_string($workingHoursRaw) ? (json_decode($workingHoursRaw, true) ?: []) : (is_array($workingHoursRaw) ? $workingHoursRaw : []);
+?>
+
+<!-- Page Header -->
+<section class="py-5" style="background: var(--gradient-dark); margin-top: -76px; padding-top: 150px !important; padding-bottom: 100px !important;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Contact Us</span>
+                <h1 class="display-4 fw-bold text-white mt-2 mb-4">Get In Touch</h1>
+                <p class="lead text-white-50 mb-4">Have questions or want to book an appointment? We'd love to hear from you!</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="<?= $this->url('home') ?>" style="color: var(--primary-color);">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50">Contact</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info Cards -->
+<section class="pt-0 pb-5" style="background-color: var(--bg-secondary);">
+    <div class="container">
+        <div class="row g-4" style="margin-top: -60px; position: relative; z-index: 2;">
+            <div class="col-lg-4" data-aos="fade-up">
+                <div class="card h-100 text-center shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="icon-box mb-4 mx-auto"
+                            style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                            <i class="bi bi-geo-alt fs-3 text-white"></i>
+                        </div>
+                        <h4 class="mb-3">Visit Us</h4>
+                        <p class="text-muted mb-0">
+                            <?= nl2br($this->escapeHtml($address)) ?>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 text-center shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="icon-box mb-4 mx-auto"
+                            style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                            <i class="bi bi-telephone fs-3 text-white"></i>
+                        </div>
+                        <h4 class="mb-3">Call Us</h4>
+                        <?php if ($phone): ?>
+                            <p class="text-muted mb-2">
+                                <a href="tel:<?= $this->escapeHtmlAttr(preg_replace('/[^+0-9]/', '', $phone)) ?>" style="color: inherit; text-decoration: none;"><?= $this->escapeHtml($phone) ?></a>
+                            </p>
+                        <?php endif; ?>
+                        <?php if ($email): ?>
+                            <p class="text-muted mb-0">
+                                <a href="mailto:<?= $this->escapeHtmlAttr($email) ?>" style="color: inherit; text-decoration: none;"><?= $this->escapeHtml($email) ?></a>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 text-center shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="icon-box mb-4 mx-auto"
+                            style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                            <i class="bi bi-clock fs-3 text-white"></i>
+                        </div>
+                        <h4 class="mb-3">Working Hours</h4>
+                        <?php if ($workingHours): ?>
+                            <?php foreach ($workingHours as $day => $hours): ?>
+                                <p class="text-muted mb-1"><strong><?= $this->escapeHtml(ucfirst($day)) ?>:</strong> <?= $this->escapeHtml($hours) ?></p>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <p class="text-muted mb-0">Contact us for working hours</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form & Map -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="card shadow-sm" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-body p-5">
+                        <h3 class="mb-4">Send Us a Message</h3>
+
+                        <?php if (isset($this->error) && $this->error): ?>
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-circle me-2"></i><?= $this->escapeHtml($this->error) ?>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (isset($this->success) && $this->success): ?>
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <i class="bi bi-check-circle me-2"></i>Thank you! Your message has been sent successfully.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (isset($this->form)) {
+                            $this->form->prepare();
+                        } ?>
+                        <form action="<?= $this->url('contact') ?>" method="post" id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Your Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control <?= (isset($this->form) && $this->form->get('name')->getMessages()) ? 'is-invalid' : '' ?>" id="name" name="name" value="<?= $this->escapeHtml(isset($this->form) ? $this->form->get('name')->getValue() : '') ?>" required>
+                                    <?php if (isset($this->form) && ($nameErrors = $this->form->get('name')->getMessages())): ?>
+                                        <div class="invalid-feedback d-block"><?= implode(', ', $nameErrors) ?></div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control <?= (isset($this->form) && $this->form->get('email')->getMessages()) ? 'is-invalid' : '' ?>" id="email" name="email" value="<?= $this->escapeHtml(isset($this->form) ? $this->form->get('email')->getValue() : '') ?>" required>
+                                    <?php if (isset($this->form) && ($emailErrors = $this->form->get('email')->getMessages())): ?>
+                                        <div class="invalid-feedback d-block"><?= implode(', ', $emailErrors) ?></div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" value="<?= $this->escapeHtml(isset($this->form) ? $this->form->get('phone')->getValue() : '') ?>">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="service" class="form-label">Service Interested In</label>
+                                    <select class="form-select" id="service" name="service">
+                                        <option value="">Select a service</option>
+                                        <option value="Hair Styling">Hair Styling</option>
+                                        <option value="Hair Coloring">Hair Coloring</option>
+                                        <option value="Skin Care">Skin Care</option>
+                                        <option value="Makeup">Makeup</option>
+                                        <option value="Spa &amp; Massage">Spa &amp; Massage</option>
+                                        <option value="Nail Services">Nail Services</option>
+                                        <option value="Bridal Package">Bridal Package</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">Subject <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control <?= (isset($this->form) && $this->form->get('subject')->getMessages()) ? 'is-invalid' : '' ?>" id="subject" name="subject" value="<?= $this->escapeHtml(isset($this->form) ? $this->form->get('subject')->getValue() : '') ?>" required>
+                                    <?php if (isset($this->form) && ($subjectErrors = $this->form->get('subject')->getMessages())): ?>
+                                        <div class="invalid-feedback d-block"><?= implode(', ', $subjectErrors) ?></div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Your Message <span class="text-danger">*</span></label>
+                                    <textarea class="form-control <?= (isset($this->form) && $this->form->get('message')->getMessages()) ? 'is-invalid' : '' ?>" id="message" name="message" rows="5" required><?= $this->escapeHtml(isset($this->form) ? $this->form->get('message')->getValue() : '') ?></textarea>
+                                    <?php if (isset($this->form) && ($messageErrors = $this->form->get('message')->getMessages())): ?>
+                                        <div class="invalid-feedback d-block"><?= implode(', ', $messageErrors) ?></div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="col-12">
+                                    <?php if (isset($this->form)): ?>
+                                        <input type="hidden" name="csrf" value="<?= $this->escapeHtml($this->form->get('csrf')->getValue()) ?>">
+                                    <?php endif; ?>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="bi bi-send me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="card shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-body p-0">
+                        <?php if ($googleMap): ?>
+                            <iframe
+                                src="<?= $this->escapeHtmlAttr($googleMap) ?>"
+                                width="100%"
+                                height="100%"
+                                style="border:0; min-height: 500px; border-radius: 12px;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        <?php else: ?>
+                            <div class="d-flex align-items-center justify-content-center" style="min-height: 500px;">
+                                <p class="text-muted">Map not available</p>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5" style="background-color: var(--bg-primary);">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">FAQ</span>
+            <h2 class="display-5 fw-bold mt-2 section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="accordion" id="faqAccordion">
+                    <?php
+                    $faqs = [
+                        ['q' => 'How do I book an appointment?', 'a' => 'You can book an appointment by calling us, using our online contact form, or walking in during business hours. We recommend booking in advance for popular services and weekend appointments.'],
+                        ['q' => 'What is your cancellation policy?', 'a' => 'We require at least 24 hours notice for cancellations. Late cancellations or no-shows may be subject to a cancellation fee. We understand emergencies happen, so please contact us as soon as possible if you need to reschedule.'],
+                        ['q' => 'Do you offer gift cards?', 'a' => 'Yes! Gift cards are available for purchase in any amount and make a perfect gift for any occasion. They can be used for any service or product in our salon.'],
+                        ['q' => 'What products do you use?', 'a' => 'We use only premium, professional-grade products from trusted brands. Our stylists can recommend products suited to your specific hair and skin type.'],
+                        ['q' => 'Do you accommodate walk-ins?', 'a' => 'While we do our best to accommodate walk-ins, we recommend making an appointment to ensure availability, especially for color services and weekends.'],
+                    ];
+                    foreach ($faqs as $index => $faq):
+                    ?>
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button <?= $index > 0 ? 'collapsed' : '' ?>" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq<?= $index ?>">
+                                    <?= $faq['q'] ?>
+                                </button>
+                            </h2>
+                            <div id="faq<?= $index ?>" class="accordion-collapse collapse <?= $index === 0 ? 'show' : '' ?>"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    <?= $faq['a'] ?>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Section -->
+<section class="py-5" style="background: var(--gradient-dark);">
+    <div class="container py-4">
+        <div class="text-center" data-aos="fade-up">
+            <h3 class="text-white mb-4">Connect With Us</h3>
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="#" class="social-btn" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: all 0.3s;">
+                    <i class="bi bi-facebook fs-4"></i>
+                </a>
+                <a href="#" class="social-btn" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: all 0.3s;">
+                    <i class="bi bi-instagram fs-4"></i>
+                </a>
+                <a href="#" class="social-btn" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: all 0.3s;">
+                    <i class="bi bi-twitter-x fs-4"></i>
+                </a>
+                <a href="#" class="social-btn" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: all 0.3s;">
+                    <i class="bi bi-pinterest fs-4"></i>
+                </a>
+                <a href="#" class="social-btn" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: all 0.3s;">
+                    <i class="bi bi-youtube fs-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .social-btn:hover {
+        background: var(--gradient-primary) !important;
+        transform: translateY(-3px);
+    }
+
+    .accordion-button:not(.collapsed) {
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        color: #fff;
+    }
+
+    .accordion-button:focus {
+        box-shadow: 0 0 0 3px rgba(201, 168, 124, 0.25);
+    }
+
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border-color: #dc3545;
+    }
+</style>

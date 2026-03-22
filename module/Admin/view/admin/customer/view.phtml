@@ -1,0 +1,188 @@
+<?php
+/**
+ * Admin - View Customer Details
+ * 
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Application\Model\Customer $customer
+ * @var array $appointments
+ */
+
+$this->headTitle('Customer - ' . $customer->getFirstName() . ' ' . $customer->getLastName());
+?>
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin') ?>">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin/customers') ?>">Customers</a></li>
+                <li class="breadcrumb-item active">View Customer</li>
+            </ol>
+        </nav>
+        <h1 class="h3 mb-0"><?= $this->escapeHtml($customer->getFirstName() . ' ' . $customer->getLastName()) ?></h1>
+    </div>
+    <div>
+        <a href="<?= $this->url('admin/customers', ['action' => 'edit', 'id' => $customer->getId()]) ?>" 
+           class="btn btn-primary">
+            <i class="bi bi-pencil me-2"></i>Edit Customer
+        </a>
+        <a href="<?= $this->url('admin/customers') ?>" class="btn btn-outline-secondary ms-2">
+            <i class="bi bi-arrow-left me-2"></i>Back
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-4">
+        <!-- Customer Profile Card -->
+        <div class="admin-card mb-4">
+            <div class="card-body text-center">
+                <div class="avatar-circle-lg mx-auto mb-3">
+                    <?= strtoupper(substr($customer->getFirstName(), 0, 1) . substr($customer->getLastName(), 0, 1)) ?>
+                </div>
+                <h4 class="mb-1"><?= $this->escapeHtml($customer->getFirstName() . ' ' . $customer->getLastName()) ?></h4>
+                <p class="text-muted mb-3">Customer since <?= $customer->getCreatedAt() ? $customer->getCreatedAt()->format('M Y') : 'N/A' ?></p>
+                
+                <?php if ($customer->getIsActive()): ?>
+                    <span class="status-badge status-active">Active</span>
+                <?php else: ?>
+                    <span class="status-badge status-inactive">Inactive</span>
+                <?php endif; ?>
+            </div>
+            <hr class="my-0">
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                        <i class="bi bi-envelope me-2 text-primary"></i>
+                        <a href="mailto:<?= $customer->getEmail() ?>"><?= $this->escapeHtml($customer->getEmail()) ?></a>
+                    </li>
+                    <?php if ($customer->getPhone()): ?>
+                        <li class="mb-3">
+                            <i class="bi bi-telephone me-2 text-primary"></i>
+                            <a href="tel:<?= $customer->getPhone() ?>"><?= $this->escapeHtml($customer->getPhone()) ?></a>
+                        </li>
+                    <?php endif; ?>
+                    <?php if ($customer->getDateOfBirth()): ?>
+                        <li class="mb-3">
+                            <i class="bi bi-cake me-2 text-primary"></i>
+                            <?= date('F d, Y', strtotime($customer->getDateOfBirth())) ?>
+                        </li>
+                    <?php endif; ?>
+                    <?php if ($customer->getAddress()): ?>
+                        <li>
+                            <i class="bi bi-geo-alt me-2 text-primary"></i>
+                            <?= $this->escapeHtml($customer->getAddress()) ?>
+                            <?php if ($customer->getCity()): ?>, <?= $this->escapeHtml($customer->getCity()) ?><?php endif; ?>
+                            <?php if ($customer->getState()): ?>, <?= $this->escapeHtml($customer->getState()) ?><?php endif; ?>
+                            <?php if ($customer->getPincode()): ?> - <?= $this->escapeHtml($customer->getPincode()) ?><?php endif; ?>
+                        </li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Customer Stats -->
+        <div class="admin-card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Statistics</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6 border-end">
+                        <h3 class="mb-1"><?= $customer->getAppointmentCount() ?? 0 ?></h3>
+                        <small class="text-muted">Appointments</small>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="mb-1 text-success">₹<?= number_format($customer->getTotalSpent() ?? 0, 0) ?></h3>
+                        <small class="text-muted">Total Spent</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notes -->
+        <?php if ($customer->getNotes()): ?>
+            <div class="admin-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-sticky me-2"></i>Notes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0"><?= nl2br($this->escapeHtml($customer->getNotes())) ?></p>
+                </div>
+            </div>
+        <?php endif; ?>
+    </div>
+    
+    <div class="col-lg-8">
+        <!-- Appointment History -->
+        <div class="admin-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-calendar-check me-2"></i>Appointment History
+                </h5>
+                <a href="#" class="btn btn-sm btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>New Appointment
+                </a>
+            </div>
+            <div class="card-body">
+                <?php if (empty($appointments)): ?>
+                    <div class="text-center py-5">
+                        <i class="bi bi-calendar-x display-4 text-muted mb-3"></i>
+                        <p class="text-muted">No appointments found for this customer.</p>
+                    </div>
+                <?php else: ?>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Service</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($appointments as $appointment): ?>
+                                    <tr>
+                                        <td>
+                                            <strong><?= date('M d, Y', strtotime($appointment->getDate())) ?></strong>
+                                            <br><small class="text-muted"><?= date('h:i A', strtotime($appointment->getTime())) ?></small>
+                                        </td>
+                                        <td><?= $this->escapeHtml($appointment->getServiceName()) ?></td>
+                                        <td>₹<?= number_format($appointment->getAmount(), 2) ?></td>
+                                        <td>
+                                            <?php
+                                            $statusClass = 'secondary';
+                                            if ($appointment->getStatus() === 'completed') $statusClass = 'success';
+                                            elseif ($appointment->getStatus() === 'cancelled') $statusClass = 'danger';
+                                            elseif ($appointment->getStatus() === 'confirmed') $statusClass = 'primary';
+                                            ?>
+                                            <span class="badge bg-<?= $statusClass ?>"><?= ucfirst($appointment->getStatus()) ?></span>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-circle-lg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 2rem;
+}
+</style>

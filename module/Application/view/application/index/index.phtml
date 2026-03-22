@@ -1,0 +1,332 @@
+<?php
+$this->headTitle('Home');
+$this->activeNav = 'home';
+?>
+
+<!-- Hero Section -->
+<section class="hero-section position-relative overflow-hidden" style="min-height: 100vh; display: flex; align-items: center; background: var(--gradient-dark);">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="badge mb-3" style="background: var(--gradient-primary); padding: 10px 20px; font-size: 0.875rem;">
+                    Welcome to Glamour Parlour
+                </span>
+                <h1 class="display-3 fw-bold text-white mb-4" style="font-family: 'Playfair Display', serif;">
+                    Discover Your <br>
+                    <span style="color: var(--primary-color);">True Beauty</span>
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Experience luxury beauty services that transform and rejuvenate. Our expert stylists 
+                    are dedicated to bringing out the best version of you.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="<?= $this->url('services') ?>" class="btn btn-primary btn-lg">
+                        <i class="bi bi-stars me-2"></i>Our Services
+                    </a>
+                    <a href="<?= $this->url('contact') ?>" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-calendar-check me-2"></i>Book Now
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="row mt-5 pt-4 border-top border-secondary">
+                    <div class="col-4">
+                        <h2 class="fw-bold mb-0" style="color: var(--primary-color);">10+</h2>
+                        <p class="text-white-50 mb-0">Years Experience</p>
+                    </div>
+                    <div class="col-4">
+                        <h2 class="fw-bold mb-0" style="color: var(--primary-color);">5000+</h2>
+                        <p class="text-white-50 mb-0">Happy Clients</p>
+                    </div>
+                    <div class="col-4">
+                        <h2 class="fw-bold mb-0" style="color: var(--primary-color);">50+</h2>
+                        <p class="text-white-50 mb-0">Services</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left">
+                <div class="hero-image-wrapper position-relative">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600" 
+                         alt="Beauty Salon" class="img-fluid rounded-4 shadow-lg"
+                         style="border: 4px solid var(--primary-color);">
+                    
+                    <!-- Floating Cards -->
+                    <div class="floating-card position-absolute bg-white rounded-3 shadow-lg p-3" 
+                         style="top: 20%; right: -30px;" data-aos="fade-up" data-aos-delay="200">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-box" style="background: var(--gradient-primary); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-star-fill text-white"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-dark">4.9 Rating</h6>
+                                <small class="text-muted">2000+ Reviews</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-card position-absolute bg-white rounded-3 shadow-lg p-3" 
+                         style="bottom: 15%; left: -30px;" data-aos="fade-up" data-aos-delay="400">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-box" style="background: linear-gradient(135deg, #198754, #20c997); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-check-lg text-white fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-dark">100% Satisfaction</h6>
+                                <small class="text-muted">Guaranteed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview Section -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">What We Offer</span>
+            <h2 class="display-5 fw-bold mt-2 section-title">Our Premium Services</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                Indulge in our wide range of beauty and wellness services designed to pamper you from head to toe.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <?php 
+            $services = [
+                ['icon' => 'bi-scissors', 'title' => 'Hair Styling', 'desc' => 'Expert cuts, coloring, and styling for all hair types.', 'color' => 'primary'],
+                ['icon' => 'bi-droplet', 'title' => 'Skin Care', 'desc' => 'Facials, treatments, and skincare routines for glowing skin.', 'color' => 'success'],
+                ['icon' => 'bi-brush', 'title' => 'Makeup', 'desc' => 'Professional makeup for any occasion, from bridal to casual.', 'color' => 'info'],
+                ['icon' => 'bi-flower1', 'title' => 'Spa & Wellness', 'desc' => 'Relaxing massages and therapeutic spa treatments.', 'color' => 'warning'],
+                ['icon' => 'bi-palette', 'title' => 'Nail Art', 'desc' => 'Manicures, pedicures, and creative nail designs.', 'color' => 'danger'],
+                ['icon' => 'bi-magic', 'title' => 'Special Packages', 'desc' => 'Curated packages for weddings, parties, and events.', 'color' => 'secondary'],
+            ];
+            foreach ($services as $index => $service): 
+            ?>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="<?= $index * 100 ?>">
+                <div class="card h-100 border-0 shadow-sm hover-lift">
+                    <div class="card-body p-4 text-center">
+                        <div class="icon-box mb-4 mx-auto" 
+                             style="width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                            <i class="<?= $service['icon'] ?> fs-2 text-white"></i>
+                        </div>
+                        <h4 class="mb-3"><?= $service['title'] ?></h4>
+                        <p class="text-muted mb-4"><?= $service['desc'] ?></p>
+                        <a href="<?= $this->url('services') ?>" class="btn btn-outline-primary btn-sm">
+                            Learn More <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="<?= $this->url('services') ?>" class="btn btn-primary btn-lg">
+                View All Services <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Preview Section -->
+<section class="py-5" style="background-color: var(--bg-primary);">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600" 
+                         alt="About Us" class="img-fluid rounded-4 shadow">
+                    <div class="position-absolute bottom-0 start-0 translate-middle-x mb-n4 ms-5">
+                        <div class="bg-white rounded-3 shadow-lg p-4 text-center" style="width: 150px;">
+                            <h3 class="fw-bold mb-0" style="color: var(--primary-color);">10+</h3>
+                            <p class="text-muted mb-0 small">Years of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">About Us</span>
+                <h2 class="display-5 fw-bold mt-2 mb-4">Where Beauty Meets Excellence</h2>
+                <p class="lead text-muted mb-4">
+                    At Glamour Parlour, we believe that everyone deserves to feel beautiful. 
+                    Our team of skilled professionals is committed to providing you with an 
+                    exceptional experience in a warm and welcoming environment.
+                </p>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-check" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-check-lg text-white"></i>
+                            </div>
+                            <span>Expert Stylists</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-check" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-check-lg text-white"></i>
+                            </div>
+                            <span>Premium Products</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-check" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-check-lg text-white"></i>
+                            </div>
+                            <span>Hygienic Environment</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-check" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-check-lg text-white"></i>
+                            </div>
+                            <span>Affordable Prices</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="<?= $this->url('about') ?>" class="btn btn-primary">
+                    Read More <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Preview -->
+<section class="py-5" style="background: var(--gradient-dark);">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Testimonials</span>
+            <h2 class="display-5 fw-bold mt-2 text-white">What Our Clients Say</h2>
+        </div>
+        
+        <div class="row g-4">
+            <?php 
+            $testimonials = [
+                ['name' => 'Sarah Johnson', 'role' => 'Regular Client', 'text' => 'Absolutely love this place! The staff is incredibly talented and always makes me feel pampered. My hair has never looked better!', 'rating' => 5],
+                ['name' => 'Emily Davis', 'role' => 'Bride', 'text' => 'They did my bridal makeup and it was perfect! Everyone complimented me on how beautiful I looked. Highly recommend!', 'rating' => 5],
+                ['name' => 'Michael Chen', 'role' => 'Regular Client', 'text' => 'Great atmosphere, professional service, and amazing results. This is my go-to salon for all my grooming needs.', 'rating' => 5],
+            ];
+            foreach ($testimonials as $index => $testimonial): 
+            ?>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="<?= $index * 100 ?>">
+                <div class="card h-100 border-0" style="background-color: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <?php for ($i = 0; $i < $testimonial['rating']; $i++): ?>
+                            <i class="bi bi-star-fill" style="color: var(--accent-color);"></i>
+                            <?php endfor; ?>
+                        </div>
+                        <p class="text-white-50 mb-4">"<?= $testimonial['text'] ?>"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar" style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white fw-bold"><?= strtoupper(substr($testimonial['name'], 0, 1)) ?></span>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-0"><?= $testimonial['name'] ?></h6>
+                                <small style="color: var(--primary-color);"><?= $testimonial['role'] ?></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="<?= $this->url('testimonials') ?>" class="btn btn-outline-light btn-lg">
+                View All Testimonials <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <span class="text-uppercase fw-semibold" style="color: var(--primary-color); letter-spacing: 2px;">Book Now</span>
+                <h2 class="display-5 fw-bold mt-2 mb-4">Ready to Transform Your Look?</h2>
+                <p class="lead text-muted mb-4">
+                    Book your appointment today and let our experts help you discover your true beauty. 
+                    We can't wait to welcome you!
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="<?= $this->url('contact') ?>" class="btn btn-primary btn-lg">
+                        <i class="bi bi-calendar-check me-2"></i>Book Appointment
+                    </a>
+                    <a href="tel:+15551234567" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-telephone me-2"></i>Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-bg-shapes .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+    }
+    
+    .hero-bg-shapes .shape-1 {
+        width: 400px;
+        height: 400px;
+        background: var(--primary-color);
+        top: -100px;
+        right: -100px;
+    }
+    
+    .hero-bg-shapes .shape-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-color);
+        bottom: -50px;
+        left: 10%;
+    }
+    
+    .hero-bg-shapes .shape-3 {
+        width: 200px;
+        height: 200px;
+        background: var(--primary-color);
+        top: 40%;
+        left: 5%;
+    }
+    
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-lift:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px var(--shadow-color) !important;
+    }
+    
+    .floating-card {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .floating-card:nth-child(2) {
+        animation-delay: 1.5s;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>

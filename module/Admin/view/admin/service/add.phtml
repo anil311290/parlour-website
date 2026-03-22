@@ -1,0 +1,133 @@
+<?php
+$this->headTitle('Add Service');
+$this->pageTitle = 'Add Service';
+$this->activeMenu = 'services';
+?>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-plus-circle me-2" style="color: var(--primary-color);"></i>Add New Service
+                </h5>
+                <a href="<?= $this->url('admin/services') ?>" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Services
+                </a>
+            </div>
+            
+            <?php if (isset($this->error) && $this->error): ?>
+            <div class="alert alert-danger alert-dismissible fade show mx-3" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i><?= $this->escapeHtml($this->error) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <?php endif; ?>
+            
+            <form action="<?= $this->url('admin/services', ['action' => 'add']) ?>" method="post" enctype="multipart/form-data">
+                <div class="p-4">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label for="name" class="form-label">Service Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" required 
+                                   placeholder="e.g., Haircut & Styling">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="category_id" class="form-label">Category <span class="text-danger">*</span></label>
+                            <select class="form-select" id="category_id" name="category_id" required>
+                                <option value="">Select Category</option>
+                                <?php if (isset($this->categories)): ?>
+                                    <?php foreach ($this->categories as $category): ?>
+                                    <option value="<?= $category->getId() ?>"><?= $this->escapeHtml($category->getName()) ?></option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="price" class="form-label">Price ($) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" required
+                                   placeholder="e.g., 45.00">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="duration" class="form-label">Duration (minutes) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="duration" name="duration" min="5" step="5" required
+                                   placeholder="e.g., 60">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="short_description" class="form-label">Short Description</label>
+                            <input type="text" class="form-control" id="short_description" name="short_description" maxlength="255"
+                                   placeholder="Brief description (max 255 characters)">
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="description" class="form-label">Full Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="5"
+                                      placeholder="Detailed description of the service..."></textarea>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="image" class="form-label">Service Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <small class="text-muted">Recommended size: 800x600 pixels. Max 2MB.</small>
+                        </div>
+                        
+                        <div class="col-12">
+                            <hr>
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="<?= $this->url('admin/services') ?>" class="btn btn-outline-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg me-1"></i>Create Service
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-info-circle me-2" style="color: var(--primary-color);"></i>Tips
+                </h5>
+            </div>
+            <div class="p-4">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle me-2" style="color: var(--primary-color);"></i>
+                        Use clear, descriptive names
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle me-2" style="color: var(--primary-color);"></i>
+                        Include what's included in the service
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle me-2" style="color: var(--primary-color);"></i>
+                        Set accurate duration estimates
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle me-2" style="color: var(--primary-color);"></i>
+                        Use high-quality images
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle me-2" style="color: var(--primary-color);"></i>
+                        Be competitive with pricing
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

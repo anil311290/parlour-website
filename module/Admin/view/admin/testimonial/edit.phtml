@@ -1,0 +1,219 @@
+<?php
+
+/**
+ * Admin - Edit Testimonial
+ * 
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Application\Model\Testimonial $testimonial
+ */
+
+$this->headTitle('Edit Testimonial');
+?>
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin') ?>">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="<?= $this->url('admin/testimonials') ?>">Testimonials</a></li>
+                <li class="breadcrumb-item active">Edit Testimonial</li>
+            </ol>
+        </nav>
+        <h1 class="h3 mb-0">Edit Testimonial</h1>
+    </div>
+    <a href="<?= $this->url('admin/testimonials') ?>" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Testimonials
+    </a>
+</div>
+
+<?php if ($this->flashMessenger()->hasCurrentSuccessMessages()): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <?php foreach ($this->flashMessenger()->getCurrentSuccessMessages() as $message): ?>
+            <?= $this->escapeHtml($message) ?>
+        <?php endforeach; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form action="<?= $this->url('admin/testimonials', ['action' => 'edit', 'id' => $testimonial->getId()]) ?>"
+            method="post" enctype="multipart/form-data">
+            <div class="admin-card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Testimonial Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="client_name" class="form-label">Client Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="client_name" name="client_name" required
+                                    value="<?= $this->escapeHtml($testimonial->getClientName()) ?>">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="rating" class="form-label">Rating <span class="text-danger">*</span></label>
+                                <select class="form-select" id="rating" name="rating" required>
+                                    <option value="5" <?= $testimonial->getRating() == 5 ? 'selected' : '' ?>>5 Stars - Excellent</option>
+                                    <option value="4" <?= $testimonial->getRating() == 4 ? 'selected' : '' ?>>4 Stars - Very Good</option>
+                                    <option value="3" <?= $testimonial->getRating() == 3 ? 'selected' : '' ?>>3 Stars - Good</option>
+                                    <option value="2" <?= $testimonial->getRating() == 2 ? 'selected' : '' ?>>2 Stars - Fair</option>
+                                    <option value="1" <?= $testimonial->getRating() == 1 ? 'selected' : '' ?>>1 Star - Poor</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="designation" class="form-label">Designation/Title</label>
+                        <input type="text" class="form-control" id="designation" name="designation"
+                            value="<?= $this->escapeHtml($testimonial->getDesignation()) ?>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Testimonial Content <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="content" name="content" rows="5" required><?= $this->escapeHtml($testimonial->getContent()) ?></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Client Photo</label>
+                        <?php if ($testimonial->getImage()): ?>
+                            <div class="mb-2">
+                                <img src="<?= $this->basePath('/uploads/testimonials/' . $testimonial->getImage()) ?>"
+                                    alt="Current photo" class="rounded-circle"
+                                    style="width: 80px; height: 80px; object-fit: cover;">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="remove_image" name="remove_image" value="1">
+                                    <label class="form-check-label text-danger" for="remove_image">
+                                        Remove current photo
+                                    </label>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Leave empty to keep current photo</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="approved" <?= $testimonial->getStatus() === 'approved' ? 'selected' : '' ?>>Approved</option>
+                                    <option value="pending" <?= $testimonial->getStatus() === 'pending' ? 'selected' : '' ?>>Pending</option>
+                                    <option value="rejected" <?= $testimonial->getStatus() === 'rejected' ? 'selected' : '' ?>>Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">&nbsp;</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" id="is_featured" name="is_featured"
+                                        value="1" <?= $testimonial->isFeatured() ? 'checked' : '' ?>
+                                        style="width: 3em; height: 1.5em;">
+                                    <label class="form-check-label ms-2" for="is_featured">Featured Testimonial</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="<?= $this->url('admin/testimonials') ?>" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-2"></i>Update Testimonial
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Info -->
+        <div class="admin-card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-info-circle me-2 text-info"></i>Info
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">ID</span>
+                        <strong>#<?= $testimonial->getId() ?></strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Status</span>
+                        <?php
+                        $statusClass = 'secondary';
+                        if ($testimonial->getStatus() === 'approved') $statusClass = 'success';
+                        elseif ($testimonial->getStatus() === 'pending') $statusClass = 'warning';
+                        elseif ($testimonial->getStatus() === 'rejected') $statusClass = 'danger';
+                        ?>
+                        <span class="badge bg-<?= $statusClass ?>"><?= ucfirst($testimonial->getStatus()) ?></span>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Featured</span>
+                        <?php if ($testimonial->isFeatured()): ?>
+                            <span class="badge bg-primary">Yes</span>
+                        <?php else: ?>
+                            <span class="badge bg-secondary">No</span>
+                        <?php endif; ?>
+                    </li>
+                    <li class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Submitted</span>
+                        <strong><?= $testimonial->getCreatedAt() ? $testimonial->getCreatedAt()->format('M d, Y') : 'N/A' ?></strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="admin-card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-lightning me-2 text-warning"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <?php if ($testimonial->getStatus() !== 'approved'): ?>
+                        <form action="<?= $this->url('admin/testimonials', ['action' => 'approve', 'id' => $testimonial->getId()]) ?>" method="post">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="bi bi-check-lg me-2"></i>Approve
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                    <?php if ($testimonial->getStatus() !== 'rejected'): ?>
+                        <form action="<?= $this->url('admin/testimonials', ['action' => 'reject', 'id' => $testimonial->getId()]) ?>" method="post">
+                            <button type="submit" class="btn btn-outline-danger w-100">
+                                <i class="bi bi-x-lg me-2"></i>Reject
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="admin-card border-danger">
+            <div class="card-header bg-danger bg-opacity-10">
+                <h5 class="card-title mb-0 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Danger Zone
+                </h5>
+            </div>
+            <div class="card-body">
+                <form action="<?= $this->url('admin/testimonials', ['action' => 'delete', 'id' => $testimonial->getId()]) ?>"
+                    method="post"
+                    onsubmit="return confirm('Delete this testimonial?');">
+                    <button type="submit" class="btn btn-danger w-100">
+                        <i class="bi bi-trash me-2"></i>Delete Testimonial
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+<?php
+
+/**
+ * Login Page
+ */
+$this->headTitle('Login');
+?>
+
+<div class="auth-card">
+    <div class="auth-logo">
+        <i class="bi bi-gem" style="font-size: 3rem; color: var(--primary-color);"></i>
+        <h1>Glamour Parlour</h1>
+        <p>Welcome back! Please login to your account.</p>
+    </div>
+
+    <?php if (!empty($error)): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            <?= $this->escapeHtml($error) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php
+    $flashMessages = $this->flashMessenger()->getSuccessMessages();
+    foreach ($flashMessages as $message): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i>
+            <?= $this->escapeHtml($message) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endforeach; ?>
+
+    <?php $form->prepare(); ?>
+    <form method="post" action="<?= $this->url('login') ?>" class="needs-validation" novalidate>
+
+        <div class="auth-form-group">
+            <label for="identity">Username or Email</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" class="form-control" id="identity" name="identity" placeholder="Enter your username or email" required>
+            </div>
+        </div>
+
+        <div class="auth-form-group">
+            <label for="password">Password</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+                <input type="hidden" name="remember_me" value="0">
+                <input class="form-check-input" type="checkbox" name="remember_me" id="remember_me" value="1">
+                <label class="form-check-label" for="remember_me">
+                    Remember me
+                </label>
+            </div>
+            <a href="<?= $this->url('forgot-password') ?>" class="text-decoration-none" style="color: var(--primary-color);">
+                Forgot Password?
+            </a>
+        </div>
+
+        <input type="hidden" name="csrf" value="<?= $this->escapeHtml($form->get('csrf')->getValue()) ?>">
+
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+        </button>
+    </form>
+
+    <div class="auth-links">
+        <p class="mt-2"><a href="<?= $this->url('home') ?>"><i class="bi bi-arrow-left me-1"></i>Back to Website</a></p>
+    </div>
+</div>

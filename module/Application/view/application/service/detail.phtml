@@ -1,0 +1,173 @@
+<?php
+$this->headTitle($this->service->getName() . ' - Services');
+$this->activeNav = 'services';
+$service = $this->service;
+?>
+
+<!-- Page Header -->
+<section class="py-5" style="background: var(--gradient-dark); margin-top: -76px; padding-top: 150px !important;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <span class="badge mb-3" style="background: var(--gradient-primary);"><?= $this->escapeHtml($service->getCategory()->getName()) ?></span>
+                <h1 class="display-4 fw-bold text-white mt-2 mb-4"><?= $this->escapeHtml($service->getName()) ?></h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="<?= $this->url('home') ?>" style="color: var(--primary-color);">Home</a></li>
+                        <li class="breadcrumb-item"><a href="<?= $this->url('services') ?>" style="color: var(--primary-color);">Services</a></li>
+                        <li class="breadcrumb-item active text-white-50"><?= $this->escapeHtml($service->getName()) ?></li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <div class="row g-5">
+            <!-- Main Content -->
+            <div class="col-lg-8" data-aos="fade-right">
+                <?php if ($service->getImage()): ?>
+                    <img src="<?= $this->basePath('/uploads/services/' . $this->escapeHtml($service->getImage())) ?>"
+                        alt="<?= $this->escapeHtml($service->getName()) ?>"
+                        class="img-fluid rounded-4 shadow-sm mb-4 w-100"
+                        style="max-height: 400px; object-fit: cover;">
+                <?php else: ?>
+                    <div class="rounded-4 shadow-sm mb-4 d-flex align-items-center justify-content-center"
+                        style="height: 400px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+                        <i class="bi bi-stars text-white" style="font-size: 5rem;"></i>
+                    </div>
+                <?php endif; ?>
+
+                <h2 class="mb-4">About This Service</h2>
+                <div class="service-description">
+                    <?php if ($service->getDescription()): ?>
+                        <?= $service->getDescription() ?>
+                    <?php else: ?>
+                        <p class="text-muted">
+                            Experience our premium <?= $this->escapeHtml($service->getName()) ?> service,
+                            designed to help you look and feel your best. Our expert professionals use
+                            high-quality products and techniques to deliver exceptional results.
+                        </p>
+                        <p class="text-muted">
+                            Whether you're preparing for a special occasion or simply want to treat yourself,
+                            this service is tailored to meet your unique needs and preferences.
+                        </p>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Service Features -->
+                <div class="mt-5">
+                    <h4 class="mb-4">What's Included</h4>
+                    <div class="row g-3">
+                        <?php
+                        $features = ['Consultation', 'Premium Products', 'Expert Application', 'Aftercare Tips'];
+                        foreach ($features as $feature):
+                        ?>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: var(--bg-primary);">
+                                    <div class="icon-check" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                        <i class="bi bi-check-lg text-white"></i>
+                                    </div>
+                                    <span><?= $feature ?></span>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4" data-aos="fade-left">
+                <!-- Booking Card -->
+                <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-4">
+                            <span class="badge mb-2" style="background: var(--gradient-primary);">Starting From</span>
+                            <h2 class="display-4 fw-bold" style="color: var(--primary-color);">₹<?= number_format($service->getPrice(), 2) ?></h2>
+                        </div>
+
+                        <ul class="list-unstyled mb-4">
+                            <li class="d-flex align-items-center py-3 border-bottom">
+                                <i class="bi bi-clock me-3 fs-5" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <small class="text-muted d-block">Duration</small>
+                                    <span class="fw-semibold"><?= $service->getDuration() ?? '60' ?> minutes</span>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center py-3 border-bottom">
+                                <i class="bi bi-tags me-3 fs-5" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <small class="text-muted d-block">Category</small>
+                                    <span class="fw-semibold"><?= $this->escapeHtml($service->getCategory()->getName()) ?></span>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center py-3">
+                                <i class="bi bi-star me-3 fs-5" style="color: var(--primary-color);"></i>
+                                <div>
+                                    <small class="text-muted d-block">Rating</small>
+                                    <span class="fw-semibold">4.9 <small class="text-muted">(120 reviews)</small></span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <a href="<?= $this->url('contact') ?>" class="btn btn-primary w-100 btn-lg mb-3">
+                            <i class="bi bi-calendar-check me-2"></i>Book Now
+                        </a>
+
+                        <a href="tel:+15551234567" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-telephone me-2"></i>Call to Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Services -->
+<?php if (isset($this->relatedServices) && count($this->relatedServices) > 0): ?>
+    <section class="py-5" style="background-color: var(--bg-primary);">
+        <div class="container py-4">
+            <h2 class="text-center mb-5" data-aos="fade-up">Related Services</h2>
+            <div class="row g-4">
+                <?php foreach ($this->relatedServices as $index => $related): ?>
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="<?= $index * 100 ?>">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <?php if ($related->getImage()): ?>
+                                <img src="<?= $this->basePath('/uploads/services/' . $this->escapeHtml($related->getImage())) ?>" class="card-img-top" alt="<?= $this->escapeHtml($related->getName()) ?>" style="height: 200px; object-fit: cover;">
+                            <?php endif; ?>
+                            <div class="card-body p-4">
+                                <h5 class="card-title"><?= $this->escapeHtml($related->getName()) ?></h5>
+                                <p class="text-muted small"><?= $this->escapeHtml($related->getShortDescription() ?? '') ?></p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fs-5 fw-bold" style="color: var(--primary-color);">₹<?= number_format($related->getPrice(), 2) ?></span>
+                                    <a href="<?= $this->url('services/detail', ['slug' => $related->getSlug()]) ?>" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: var(--gradient-dark);">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <h2 class="display-5 fw-bold text-white mb-4">Have Questions?</h2>
+                <p class="lead text-white-50 mb-4">
+                    Our team is here to help. Contact us for a free consultation and let us find the perfect service for you.
+                </p>
+                <a href="<?= $this->url('contact') ?>" class="btn btn-primary btn-lg">
+                    <i class="bi bi-chat-dots me-2"></i>Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

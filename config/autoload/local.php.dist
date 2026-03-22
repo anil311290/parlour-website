@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Local configuration (not committed to version control)
+ * Contains sensitive information like database credentials
+ */
+
+return [
+    'db' => [
+        'driver' => 'Pdo_Mysql',
+        'hostname' => 'localhost',
+        'database' => 'parlour_db',
+        'username' => 'root',
+        'password' => '',
+    ],
+];

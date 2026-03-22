@@ -1,0 +1,114 @@
+<?php
+$this->headTitle('View Message');
+$this->pageTitle = 'View Message';
+$this->activeMenu = 'messages';
+$message = $this->message;
+?>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-envelope-open me-2" style="color: var(--primary-color);"></i>Message Details
+                </h5>
+                <a href="<?= $this->url('admin/messages') ?>" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Messages
+                </a>
+            </div>
+
+            <div class="p-4">
+                <div class="mb-4 pb-4 border-bottom">
+                    <h4 class="mb-3"><?= $this->escapeHtml($message->getSubject()) ?></h4>
+                    <div class="d-flex align-items-center">
+                        <div class="avatar me-3" style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <span class="text-white fs-5"><?= strtoupper(substr($message->getName(), 0, 1)) ?></span>
+                        </div>
+                        <div>
+                            <h5 class="mb-0"><?= $this->escapeHtml($message->getName()) ?></h5>
+                            <a href="mailto:<?= $this->escapeHtml($message->getEmail()) ?>" class="text-muted">
+                                <?= $this->escapeHtml($message->getEmail()) ?>
+                            </a>
+                            <?php if ($message->getPhone()): ?>
+                                <span class="mx-2">|</span>
+                                <a href="tel:<?= $this->escapeHtml($message->getPhone()) ?>" class="text-muted">
+                                    <?= $this->escapeHtml($message->getPhone()) ?>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-content p-4 rounded-3" style="background-color: var(--bg-primary);">
+                    <?= nl2br($this->escapeHtml($message->getMessage())) ?>
+                </div>
+
+                <div class="mt-4 pt-4 border-top">
+                    <div class="d-flex gap-2">
+                        <a href="mailto:<?= $this->escapeHtml($message->getEmail()) ?>?subject=Re: <?= urlencode($message->getSubject()) ?>"
+                            class="btn btn-primary">
+                            <i class="bi bi-reply me-1"></i>Reply via Email
+                        </a>
+                        <?php if ($message->getStatus() !== 'replied'): ?>
+                            <a href="<?= $this->url('admin/messages', ['action' => 'mark-replied', 'id' => $message->getId()]) ?>"
+                                class="btn btn-outline-success">
+                                <i class="bi bi-check-lg me-1"></i>Mark as Replied
+                            </a>
+                        <?php endif; ?>
+                        <a href="<?= $this->url('admin/messages', ['action' => 'delete', 'id' => $message->getId()]) ?>"
+                            class="btn btn-outline-danger ms-auto"
+                            onclick="return confirm('Are you sure you want to delete this message?');">
+                            <i class="bi bi-trash me-1"></i>Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h5 class="admin-card-title">
+                    <i class="bi bi-info-circle me-2" style="color: var(--primary-color);"></i>Message Info
+                </h5>
+            </div>
+            <div class="p-4">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 pb-3 border-bottom">
+                        <small class="text-muted d-block">Status</small>
+                        <?php
+                        $status = $message->getStatus();
+                        if ($status === 'new') {
+                            $statusClass = 'pending';
+                        } elseif ($status === 'read' || $status === 'replied') {
+                            $statusClass = 'active';
+                        } else {
+                            $statusClass = 'inactive';
+                        }
+                        ?>
+                        <span class="status-badge <?= $statusClass ?>"><?= ucfirst($message->getStatus()) ?></span>
+                    </li>
+                    <li class="mb-3 pb-3 border-bottom">
+                        <small class="text-muted d-block">Subject</small>
+                        <strong><?= $message->getSubject() ? $this->escapeHtml($message->getSubject()) : 'Not specified' ?></strong>
+                    </li>
+                    <li class="mb-3 pb-3 border-bottom">
+                        <small class="text-muted d-block">Received</small>
+                        <strong><?= $message->getCreatedAt() ? $message->getCreatedAt()->format('F d, Y \a\t H:i') : 'N/A' ?></strong>
+                    </li>
+                    <?php if ($message->getPhone()): ?>
+                        <li>
+                            <small class="text-muted d-block">Phone</small>
+                            <strong>
+                                <a href="tel:<?= $this->escapeHtml($message->getPhone()) ?>" class="text-decoration-none">
+                                    <?= $this->escapeHtml($message->getPhone()) ?>
+                                </a>
+                            </strong>
+                        </li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
